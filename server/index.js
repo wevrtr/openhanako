@@ -17,6 +17,7 @@ import { createNodeWebSocket } from "@hono/node-ws";
 import { WebSocketServer } from "ws";
 import { AppError } from "../shared/errors.js";
 import { errorBus } from "../shared/error-bus.js";
+import { configureFetchProxyFromEnv } from "../lib/net/proxy-env.js";
 import { HanaEngine } from "../core/engine.js";
 import { ensureFirstRun } from "../core/first-run.js";
 import { initDebugLog } from "../lib/debug-log.js";
@@ -25,6 +26,7 @@ import { safeJson } from "./hono-helpers.js";
 
 // Pi SDK 的 fetch 请求会累积 AbortSignal listener，提高上限避免无害警告
 setMaxListeners(50);
+configureFetchProxyFromEnv();
 
 import { loadLocale } from "./i18n.js";
 import { createChatRoute } from "./routes/chat.js";
